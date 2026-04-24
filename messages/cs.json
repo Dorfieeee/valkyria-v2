@@ -1,5 +1,14 @@
 {
   "HomePage": {
-    "title": "Ahoj svete!"
+    "title": "Česko-Slovenská Hell Let Loose Komunita"
+  },
+  "General": {
+    "themeMode": {
+      "light": "Světlý",
+      "dark": "Tmavý",
+      "system": "Systém"
+    },
+    "toggleTheme": "Přepnout téma",
+    "selectLanguage": "Vyber jazyk"
   }
 }

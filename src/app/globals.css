@@ -133,6 +133,114 @@
   }
 }
 
+@theme {
+  --animate-fade-in-up: fadeInUp 0.7s ease-out forwards;
+  --animate-ping-slow: ping-slow 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-subtle-zoom: subtleZoom 10s ease-in-out infinite alternate;
+  --animate-subtle-flicker: subtleFlicker 3s ease-in-out infinite;
+  --animate-slow-drift: slowDrift 20s ease-in-out infinite alternate;
+  --animate-fade-in: fadeIn 1s ease-out;
+  --animate-bounce-subtle: bounceSubtle 2s ease-in-out infinite;
+  --animate-fade-in-delayed: fadeInDelayed 1s ease-out 0.5s both;
+  --animate-fade-in-opacity: fadeInOpacity 20s ease-in infinite alternate;
+
+  @keyframes fadeInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes ping-slow {
+    0% {
+      transform: scale(1);
+      opacity: 0.75;
+    }
+    75%, 100% {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes subtleZoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes subtleFlicker {
+    0%, 100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes slowDrift {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(10px);
+    }
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes bounceSubtle {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes fadeInDelayed {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fadeInOpacity {
+    10% {
+      opacity: 0;
+    }
+    45% {
+      opacity: 0;
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+}
+
 /* width */
 ::-webkit-scrollbar {
   width: 10px;
@@ -160,48 +268,24 @@
   opacity: 1;
 }
 
-/* Custom animations */
-@keyframes fadeInUp {
-  0% {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes ping-slow {
-  0% {
-    transform: scale(1);
-    opacity: 0.75;
-  }
-  75%, 100% {
-    transform: scale(1.2);
-    opacity: 0;
-  }
-}
-
-.animate-fadeInUp {
-  animation: fadeInUp 0.7s ease-out forwards;
-}
-
-.animate-ping-slow {
-  animation: ping-slow 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
 /* Improve mobile experience */
 @media (max-width: 640px) {
-  .animate-fadeInUp {
+  .animate-fade-in-up {
     animation-duration: 0.5s;
   }
 }
 
 /* Reduce motion if preferred */
 @media (prefers-reduced-motion) {
-  .animate-fadeInUp,
-  .animate-ping-slow {
+  .animate-fade-in-up,
+  .animate-ping-slow,
+  .animate-subtle-zoom,
+  .animate-subtle-flicker,
+  .animate-slow-drift,
+  .animate-fade-in,
+  .animate-bounce-subtle,
+  .animate-fade-in-delayed,
+  .animate-fade-in-opacity {
     animation: none;
   }
 }

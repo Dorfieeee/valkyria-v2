@@ -1,5 +1,14 @@
 {
   "HomePage": {
-    "title": "Hello world!"
+    "title": "Czech-Slovak Hell Let Loose community"
+  },
+  "General": {
+    "themeMode": {
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "toggleTheme": "Toggle Theme",
+    "selectLanguage": "Select Language"
   }
 }
