@@ -40,14 +40,7 @@ export function Navbar() {
                   className={clsx("text-lg font-medium transition-colors hover:text-primary",
                     pathname === link.url ? "text-primary" : "text-muted-foreground")}
                 >
-                  {link.alwaysVisibleIcon ? (
-                    <div className="flex items-center gap-2">
-                      <link.icon className="w-4 h-4" />
-                      {link.title}
-                    </div>
-                  ) : (
-                    <>{link.title}</> 
-                  )}
+                  {link.title}
                 </Link>
               ))}
             </nav>
@@ -65,14 +58,7 @@ export function Navbar() {
               className={clsx("transition-colors hover:text-primary",
                 pathname === link.url && "text-primary")}
             >
-              {link.alwaysVisibleIcon ? (
-                <div className="flex items-center gap-2">
-                  <link.icon className="w-4 h-4" />
-                  {link.title}
-                </div>
-              ) : (
-                <>{link.title}</> 
-              )}
+              {link.title}
             </Link>
           ))}
         </nav>

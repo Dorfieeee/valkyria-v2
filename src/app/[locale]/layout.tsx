@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, JetBrains_Mono } from "next/font/google";
-import { NextIntlClientProvider, hasLocale } from 'next-intl';
-import { notFound } from 'next/navigation';
-import { routing } from '@/i18n/routing';
-import { ThemeProvider } from 'next-themes'
+import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { notFound } from "next/navigation";
+import { routing } from "@/i18n/routing";
 import "../globals.css";
 import { cn } from "@/lib/utils";
 import { brand } from "@/lib/siteConfig";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import Providers from "@/components/providers";
 
-const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,8 +35,8 @@ export const metadata: Metadata = {
   keywords: brand.seo.keywords,
   authors: [{ name: brand.name }],
   openGraph: {
-    type: 'website',
-    locale: 'cs_CZ',
+    type: "website",
+    locale: "cs_CZ",
     url: brand.seo.url,
     siteName: brand.seo.title,
     title: brand.seo.title,
@@ -48,11 +51,11 @@ export const metadata: Metadata = {
     ],
   },
   twitter: {
-    card: 'summary_large_image',
+    card: "summary_large_image",
     title: brand.seo.title,
     description: brand.seo.description,
     images: [brand.seo.image],
-    creator: '@ValkyriaHLL',
+    creator: "@ValkyriaHLL",
   },
   robots: {
     index: true,
@@ -60,14 +63,14 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
     },
   },
   verification: {
     other: {
-      ['seznam-wmt']: 'mJMmOoDxwspnAlTjLFW7rC6czyD2qXMg',
+      ["seznam-wmt"]: "mJMmOoDxwspnAlTjLFW7rC6czyD2qXMg",
     },
   },
 };
@@ -88,16 +91,18 @@ export default async function RootLayout({ children, params }: Props) {
     <html
       suppressHydrationWarning
       lang={locale}
-      className={cn("h-full", "antialiased", geistSans.variable, geistMono.variable, "font-mono", jetbrainsMono.variable)}
+      className={cn(
+        "h-full",
+        "antialiased",
+        geistSans.variable,
+        geistMono.variable,
+        "font-mono",
+        jetbrainsMono.variable,
+      )}
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <NextIntlClientProvider>
+        <NextIntlClientProvider>
+          <Providers>
             <div className="px-0 relative flex flex-col bg-background">
               <div className="flex min-h-screen flex-col grow">
                 <Navbar />
@@ -105,8 +110,8 @@ export default async function RootLayout({ children, params }: Props) {
               </div>
               <Footer />
             </div>
-          </NextIntlClientProvider>
-        </ThemeProvider>
+          </Providers>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
